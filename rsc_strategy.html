@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rising Sisters Canada — Unified Social Media Strategy</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #F9F6F0; min-height: 100vh; }
+
+.header { background: #000; padding: 20px 24px 16px; }
+.header-top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.header-title { color: #fff; font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+.header-sub { color: #6B6B6B; font-size: 12px; }
+.header-tagline { color: #C9A96E; font-size: 12px; font-style: italic; text-align: right; }
+
+.tab-bar { background: #fff; border-bottom: 1px solid #E8E4DC; padding: 0 24px; display: flex; gap: 2px; overflow-x: auto; }
+.tab { padding: 11px 14px; border: none; background: transparent; cursor: pointer; font-size: 13px; font-weight: 400; color: #6B6B6B; border-bottom: 2px solid transparent; white-space: nowrap; transition: all 0.15s; }
+.tab:hover { color: #000; }
+.tab.active { color: #A32D2D; font-weight: 600; border-bottom-color: #A32D2D; }
+
+.content { padding: 20px 24px; max-width: 960px; margin: 0 auto; }
+
+.info-box { background: #fff; border: 1px solid #E8E4DC; border-left: 4px solid #A32D2D; border-radius: 8px; padding: 14px 18px; margin-bottom: 18px; font-size: 13px; color: #4A4A4A; line-height: 1.7; }
+
+.card { background: #fff; border: 1px solid #E8E4DC; border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+.card-header { width: 100%; padding: 13px 18px; background: transparent; border: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; text-align: left; }
+.card-title { font-size: 14px; font-weight: 600; color: #000; }
+.card-sub { font-size: 12px; color: #6B6B6B; margin-top: 2px; }
+.card-body { padding: 0 18px 16px; border-top: 1px solid #E8E4DC; }
+
+.label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #6B6B6B; margin: 14px 0 5px; }
+.value { font-size: 13px; color: #4A4A4A; line-height: 1.6; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+@media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+
+.pill { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+
+.tactical-views { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+.view-btn { padding: 7px 16px; border-radius: 20px; border: 1px solid #E8E4DC; background: #fff; color: #6B6B6B; font-size: 13px; cursor: pointer; transition: all 0.15s; }
+.view-btn.active { background: #A32D2D; color: #fff; border-color: #A32D2D; font-weight: 600; }
+
+.tactical-item { background: #fff; border: 1px solid #E8E4DC; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; display: flex; gap: 12px; align-items: flex-start; }
+.tactical-item.done-item { opacity: 0.7; }
+.item-meta { flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; min-width: 100px; }
+.item-title { font-size: 14px; font-weight: 600; color: #000; margin-bottom: 2px; }
+.item-channel { font-size: 12px; color: #C9A96E; margin-bottom: 4px; }
+.item-notes { font-size: 12px; color: #6B6B6B; line-height: 1.55; }
+.item-week { font-size: 11px; color: #6B6B6B; text-align: center; }
+
+.status-btn { font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 6px; border: none; cursor: pointer; text-align: center; min-width: 100px; transition: all 0.15s; }
+.status-btn:hover { filter: brightness(0.92); }
+
+.north-star { background: #000; border-radius: 6px; padding: 10px 14px; margin-top: 12px; }
+.north-star-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #C9A96E; margin-bottom: 3px; }
+.north-star-text { font-size: 13px; color: #fff; font-style: italic; }
+
+.kpi-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+@media (max-width: 520px) { .kpi-cols { grid-template-columns: 1fr; } }
+.kpi-col-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #6B6B6B; margin-bottom: 8px; }
+.kpi-list { padding-left: 16px; }
+.kpi-list li { font-size: 13px; color: #4A4A4A; line-height: 1.6; margin-bottom: 4px; }
+
+.mix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+@media (max-width: 480px) { .mix-grid { grid-template-columns: 1fr; } }
+.mix-card { background: #F9F6F0; border-radius: 6px; padding: 12px 14px; }
+.mix-title { font-size: 12px; font-weight: 600; color: #000; margin-bottom: 10px; }
+.mix-row { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; }
+
+.saving-indicator { font-size: 11px; color: #1D9E75; padding: 4px 10px; background: #E1F5EE; border-radius: 20px; display: inline-block; opacity: 0; transition: opacity 0.3s; }
+.saving-indicator.show { opacity: 1; }
+
+.reset-btn { font-size: 11px; color: #6B6B6B; background: transparent; border: 1px solid #E8E4DC; padding: 5px 12px; border-radius: 6px; cursor: pointer; }
+.reset-btn:hover { color: #A32D2D; border-color: #A32D2D; }
+
+.progress-bar-wrap { background: #E8E4DC; border-radius: 20px; height: 6px; flex: 1; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: #1D9E75; border-radius: 20px; transition: width 0.4s ease; }
+.progress-label { font-size: 11px; color: #6B6B6B; white-space: nowrap; }
+.progress-row { display: flex; align-items: center; gap: 10px; }
+
+ul.exec-list { padding-left: 18px; margin-top: 12px; }
+ul.exec-list li { font-size: 13px; color: #4A4A4A; line-height: 1.7; margin-bottom: 6px; }
+
+.chevron { color: #6B6B6B; font-size: 12px; transition: transform 0.2s; display: inline-block; }
+.chevron.open { transform: rotate(180deg); }
+
+.top-bar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:#C9A96E;margin-bottom:4px;">Unified Social Media Strategy</div>
+      <div class="header-title">Rising Sisters Canada</div>
+      <div class="header-sub">Katerina Daniel — Personal Brand Transition alongside RSC Brand Development</div>
+    </div>
+    <div class="header-tagline">Stand with her.<br>Rise with us.</div>
+  </div>
+</div>
+
+<div class="tab-bar" id="tabBar"></div>
+<div class="content" id="mainContent"></div>
+
+<script>
+// ── DATA ─────────────────────────────────────────────────────────────────────
+
+const channels = [
+  { name:"LinkedIn (Personal)", owner:"Katerina Daniel", color:"#0A66C2", audience:"Policy makers, funders, sector leaders, corporate sponsors, feminist orgs, future partners", purpose:"Thought leadership hub. Long-form essays, policy commentary through a feminist lens, RSC milestone amplification, personal repositioning narrative. The B2B network that will eventually unlock sponsorships, board members, and media.", cadence:"2 to 3 posts per week", formats:"Long-form posts (600 to 1200 words), carousels, reshares with sharp commentary", split:"50% Founder Journey  |  20% Problem & Mission  |  30% Impact & Action", notThis:"Institutional updates. Safe neutral commentary. Government-voice posts.", status:"Active — repositioning in progress post-WD2026" },
+  { name:"Instagram (RSC)", owner:"Rising Sisters Canada", color:"#C13584", audience:"Women experiencing barriers, young feminists, single mothers, women over 50, community supporters", purpose:"Community building and awareness. The emotional heart of RSC. Visual storytelling, stat cards, women's stories, movement energy. Where the women RSC is built for will find it first.", cadence:"4 to 5 posts per week + daily Stories", formats:"Quote cards, stat cards, founder photos, partner spotlights, Reels", split:"70% Problem & Mission  |  20% Founder Journey  |  10% Impact & Action", notThis:"Dense policy text. Academic tone. Anything that requires a PhD to understand.", status:"Launching — founding series ready to publish" },
+  { name:"Facebook Page (RSC)", owner:"Rising Sisters Canada", color:"#1877F2", audience:"Feminist orgs, policy makers, funders, community leaders, women 35 to 65", purpose:"Sector engagement and partner amplification. Longer captions, article shares with RSC framing, event announcements, community questions. The platform where organizations and funders will find RSC.", cadence:"3 to 4 posts per week", formats:"Article shares, partner spotlights, event posts, community questions", split:"60% Problem & Mission  |  10% Founder Journey  |  30% Impact & Action", notThis:"A press release feed. A newsletter without personality.", status:"Live — founding posts to be published" },
+  { name:"Facebook Group (RSC)", owner:"Rising Sisters Canada Community", color:"#1877F2", audience:"Early adopters, community members, advocates, women who self-identify with RSC's mission", purpose:"The community home. Private, warm, conversational. Where members share stories, ask questions, find resources, and build the relationships that become RSC's foundation.", cadence:"2 to 3 posts per week + responding to member activity", formats:"Welcome posts, resource shares, discussion questions, member spotlights", split:"40% Problem & Mission  |  30% Founder Journey  |  30% Impact & Action", notThis:"A broadcast channel. One-way communication.", status:"To be created and linked to Facebook Page" },
+  { name:"Personal Facebook & Instagram", owner:"Katerina Daniel (personal)", color:"#6B6B6B", audience:"Personal network, friends, family, existing community", purpose:"Ambient amplification only. Share RSC content occasionally to warm your existing network into the movement. Low effort, high leverage for early awareness.", cadence:"1 to 2 RSC shares per week maximum", formats:"Reshares of RSC posts with a brief personal note", split:"Use sparingly — not a primary content creation channel", notThis:"A duplicate of RSC channels. A second job.", status:"Existing — use as amplification only" },
+];
+
+const pillars = [
+  { id:1, name:"The Problem & The Mission", pct:"70% of RSC content", color:"#A32D2D", what:"Educational content that names systemic barriers, shares data, and makes the invisible visible. This is where RSC establishes its credibility as a feminist advocacy voice that understands the landscape.", examples:["Stat cards with Canadian data on women's poverty, pay gap, workforce exclusion","Myth-busting posts ('Single mothers are poor because they make bad choices' — False. Here is what the data actually shows)","Explainer carousels on how specific policies affect women","Partner org spotlights that name what they are solving","Women's stories that illustrate systemic barriers in human terms"], channels:"Instagram (primary), Facebook Page, Facebook Group", li:"20% of LinkedIn content — policy analysis, feminist framing of news events" },
+  { id:2, name:"The Founder's Journey", pct:"50% of personal LinkedIn content", color:"#C9A96E", what:"Behind the scenes of building RSC. Raw, honest, personal. This is the trust-building pillar that humanizes the movement and creates the relationship that turns followers into community members and supporters.", examples:["Reflections on what you are learning as you build","Milestones and what they mean ('RSC just hit 100 followers. Here is why that matters to me.')","The hard days and what keeps you going","Gratitude posts for early supporters and partners","Personal essays on why this work is necessary and personal","WD2026 reflections once those posts complete"], channels:"LinkedIn (primary), Instagram Stories (secondary)", li:"50% of LinkedIn — this IS the repositioning narrative" },
+  { id:3, name:"Impact & Action", pct:"30% of all content", color:"#1D9E75", what:"Clear calls to action that show exactly how people can participate. This pillar converts awareness into belonging and belonging into action.", examples:["Interest list signup drives ('Join us — link in bio')","Partner amplification with a clear ask ('Follow @partner and share their work')","Event and milestone announcements","Community questions that invite engagement","Impact metrics as they develop","Volunteer and contributor shoutouts"], channels:"All channels", li:"30% of LinkedIn — board asks, speaking invitations, partnership pitches" },
+];
+
+const executionSections = [
+  { cat:"Batch Content Creation", items:["One planning session per month: map the next 4 weeks of content across all channels in a single sitting","Batch-create Canva graphics in one session per week — swap content into templates rather than designing from scratch","Write captions in bulk: draft 5 to 7 captions in one writing session and schedule them","Use Meta Business Suite to schedule both Facebook and Instagram from one dashboard"] },
+  { cat:"Cross-Platform Amplification", items:["Every RSC feed post gets shared to Stories within 1 hour of publishing","Every significant RSC milestone gets a LinkedIn post from Katerina with a personal framing","Every LinkedIn post that touches RSC's mission gets shared to the RSC Facebook Page with an organizational framing","Personal Facebook and Instagram amplify RSC content 1 to 2 times per week with a brief personal note"] },
+  { cat:"Community & Relationship Building", items:["Respond to every comment on RSC Instagram within 24 hours in the first 3 months","DM every new RSC follower with a warm welcome message in the first 6 weeks","Engage meaningfully on 5 posts per week from the 15 Canadian feminist organizations you are following","Tag partners in relevant content and notify them when you do — most will reshare","Reach out to Global Sisters Australia directly once RSC has 10 posts published"] },
+  { cat:"Growth Tactics", items:["Hashtag strategy: use 8 to 12 hashtags per Instagram post mixing broad and specific tags","Reels: publish 1 Reel per week from month 2 onward — short video drives the most new follower acquisition","Collaborations: propose an Instagram collab post with one Canadian feminist org per month from month 2","LinkedIn articles: publish one long-form article per month — these index in Google and build long-term discoverability","Email list: every piece of content should have a pathway to the interest signup"] },
+  { cat:"Avoiding Founder Burnout", items:["Content is capped at 6 hours per week total across all channels","The 80/20 rule: 80% of posts are planned and batched; 20% are reactive and real-time","One channel gets primary attention per week in rotation","Quarterly review: every 3 months assess what is working and cut what is not. No channel or format is sacred."] },
+];
+
+const kpis = [
+  { channel:"LinkedIn (Personal)", color:"#0A66C2", p1:["Profile views: track weekly — target 20% increase month over month","New connections from feminist/advocacy/nonprofit sector: target 10 per month","Post impressions: track per post — identify which topics resonate most","Comments from sector contacts (not government peers): quality signal"], p2:["Speaking or media inquiry received: 1 by month 6","Board or advisory approach received: 1 by month 6","LinkedIn article views: target 500+ per article","Inbound partnership inquiry: 1 by month 6"], ns:"Your network visibly shifts from government-heavy to feminist sector-heavy by month 6" },
+  { channel:"RSC Instagram", color:"#C13584", p1:["Follower growth: target 100 by end of month 1, 300 by end of month 3","Saves per post: high-value signal — target 5+ per post in month 1","Story views: track reach on each Story — identify best-performing content types","Profile visits from non-followers: signals discoverability"], p2:["Follower growth: target 500 by month 6","Reel reach: target 1000+ per Reel by month 4","Partner tags and reshares: target 3 per month by month 3","Link in bio clicks: primary conversion metric"], ns:"A woman in your target community finds RSC through Instagram and signs up for the interest list" },
+  { channel:"RSC Facebook Page & Group", color:"#1877F2", p1:["Page followers: target 50 by end of month 1","Post reach: track organic reach per post","Link clicks to website and signup form","Partner page tags and interactions"], p2:["Page followers: target 200 by month 6","Facebook Group members: target 50 by month 3, 150 by month 6","Event RSVPs when events begin","Funder or org outreach received: 1 by month 6"], ns:"A Canadian feminist organization reaches out via Facebook to explore a partnership" },
+  { channel:"Cross-Platform", color:"#A32D2D", p1:["Interest list signups: target 50 by end of month 1, 150 by month 3","Website visits: target 200 unique visits per month by month 2","Email open rate: target 40%+"], p2:["Interest list: target 500 by month 6","Media mention or feature: 1 by month 6","Speaking invitation: 1 by month 6","Partner organization formally engaged: 3 by month 6"], ns:"RSC is recognized as an emerging feminist voice in Canada by at least 3 sector organizations by month 6" },
+];
+
+const DEFAULT_STATUSES = {
+  "linkedin-bio":"done","linkedin-header":"done","facebook-page":"done","instagram-profile":"done",
+  "website":"done","brand-identity":"done","canva-templates":"done","founding-series":"ready",
+  "wd2026-posts":"inprogress","global-sisters-outreach":"pending","coi-declaration":"pending",
+  "email-list":"pending","publish-founding-instagram":"pending","publish-founding-facebook":"pending",
+  "facebook-group":"pending","story-highlights":"pending","linktree":"pending","pin-post5":"pending",
+  "first-linkedin-post":"pending","sector-engagement":"pending","first-reel":"pending",
+  "first-linkedin-article":"pending","monthly-planning":"pending","partner-collab":"pending",
+  "global-sisters-direct":"pending","speaking-pitch":"pending","quarterly-review":"pending",
+  "french-website":"pending","nonprofit-incorporation":"pending",
+};
+
+const tacticGroups = {
+  inProgress: [
+    { id:"linkedin-bio", item:"LinkedIn bio repositioned", channel:"LinkedIn Personal", notes:"Values-forward version live. COI declaration to Deputy Head pending before repositioning posts begin." },
+    { id:"linkedin-header", item:"LinkedIn header redesigned", channel:"LinkedIn Personal", notes:"Black and white bold header with Movement builder / Founder RSC / Feminist advocate live." },
+    { id:"facebook-page", item:"RSC Facebook Page setup", channel:"Facebook RSC", notes:"Cover photo, profile image, bio, About section, and Instagram link live." },
+    { id:"instagram-profile", item:"RSC Instagram profile setup", channel:"Instagram RSC", notes:"Bio, website link, profile image, and category live. Following 15 Canadian feminist orgs." },
+    { id:"website", item:"risingsisterscanada.org website", channel:"Website", notes:"Home, About Us, How We Work, and Contact pages live. French version deferred." },
+    { id:"brand-identity", item:"RSC logo and brand identity", channel:"Brand", notes:"Primary logo, black background version, silhouette-only profile image, transparent PNG all complete." },
+    { id:"canva-templates", item:"3 Canva content templates", channel:"Instagram RSC", notes:"Quote card (1080x1350), Stat card (1080x1080), and Story template (1080x1920) built and saved." },
+    { id:"founding-series", item:"5-post founding series", channel:"Instagram RSC", notes:"All 5 feed posts and Story cards designed and captioned. Fix 'lives' to 'live' on Day 3 stat card." },
+    { id:"wd2026-posts", item:"WD2026 LinkedIn posts", channel:"LinkedIn Personal", notes:"Scheduled posts in progress. Repositioning posts on hold until series completes and COI submitted." },
+    { id:"global-sisters-outreach", item:"Global Sisters Australia outreach", channel:"Instagram RSC", notes:"Follow on Instagram done. Direct outreach proposed once 10 posts are published." },
+  ],
+  next30: [
+    { id:"coi-declaration", item:"Submit COI declaration to Deputy Head", channel:"LinkedIn Personal", notes:"Required before repositioning posts begin.", priority:"urgent", week:"Week 1" },
+    { id:"email-list", item:"Set up email list (Mailchimp or Kit)", channel:"Website", notes:"Connect to Contact form. Write welcome email in RSC voice.", priority:"urgent", week:"Week 1" },
+    { id:"publish-founding-instagram", item:"Publish founding series (Posts 1 to 5)", channel:"Instagram RSC", notes:"Every 2 to 3 days. Share each to Stories immediately.", priority:"urgent", week:"Wk 1 to 2" },
+    { id:"publish-founding-facebook", item:"Publish founding posts on Facebook Page", channel:"Facebook RSC", notes:"Adapt Instagram captions for Facebook audience.", priority:"urgent", week:"Wk 1 to 2" },
+    { id:"facebook-group", item:"Create Facebook Group", channel:"Facebook RSC", notes:"Rules, description, and membership questions are written and ready.", priority:"high", week:"Week 1" },
+    { id:"story-highlights", item:"Build Story Highlight covers in Canva", channel:"Instagram RSC", notes:"5 Highlights: Our Story, Mission, Community, Partners, In the News.", priority:"high", week:"Week 2" },
+    { id:"linktree", item:"Create RSC Linktree", channel:"Bio / Website", notes:"Hold: website, Instagram, Facebook, email signup.", priority:"medium", week:"Week 2" },
+    { id:"pin-post5", item:"Pin Post 5 to top of Facebook Page", channel:"Facebook RSC", notes:"After founding series is published.", priority:"medium", week:"Week 2" },
+    { id:"first-linkedin-post", item:"First LinkedIn repositioning post", channel:"LinkedIn Personal", notes:"After WD2026 series completes and COI declaration submitted.", priority:"medium", week:"Wk 3 to 4" },
+    { id:"sector-engagement", item:"Engage 5 sector accounts per week", channel:"All RSC", notes:"Meaningful comments on posts from the 15 Canadian feminist organizations.", priority:"ongoing", week:"Ongoing" },
+  ],
+  next90: [
+    { id:"first-reel", item:"First RSC Reel", channel:"Instagram RSC", notes:"30 to 60 second founder introduction or mission statement.", priority:"high", week:"Month 2" },
+    { id:"first-linkedin-article", item:"First LinkedIn long-form article", channel:"LinkedIn Personal", notes:"Feminist policy topic. 800 to 1200 words. Indexes in Google.", priority:"high", week:"Month 2" },
+    { id:"monthly-planning", item:"Monthly content planning sessions", channel:"All channels", notes:"One session per month to plan and batch-create 4 weeks of content.", priority:"high", week:"Mth 2+" },
+    { id:"partner-collab", item:"First partner collab post", channel:"Instagram RSC", notes:"Canadian Women's Foundation is the ideal first target.", priority:"medium", week:"Month 2" },
+    { id:"global-sisters-direct", item:"Direct outreach to Global Sisters Australia", channel:"Instagram / Email", notes:"Propose a cross-amplification relationship.", priority:"medium", week:"Month 2" },
+    { id:"speaking-pitch", item:"First speaking or media pitch", channel:"LinkedIn Personal", notes:"Pitch a podcast, panel, or media outlet on the RSC story.", priority:"medium", week:"Month 3" },
+    { id:"quarterly-review", item:"Quarterly metrics review", channel:"All channels", notes:"Review all KPIs. Cut what is not working. Double down on what is.", priority:"medium", week:"Month 3" },
+    { id:"french-website", item:"French website (Soeurs Montantes Canada)", channel:"Website", notes:"All French content written and ready. Deferred pending platform improvement.", priority:"low", week:"Mth 3-6" },
+    { id:"nonprofit-incorporation", item:"RSC nonprofit incorporation", channel:"Organizational", notes:"Begin exploring once community and interest list reach critical mass.", priority:"low", week:"Mth 4-6" },
+  ],
+};
+
+const STATUS_OPTIONS = [
+  { value:"pending",    label:"Pending",     bg:"#F3F4F6", text:"#374151" },
+  { value:"inprogress", label:"In progress", bg:"#FEF9C3", text:"#854D0E" },
+  { value:"ready",      label:"Ready",       bg:"#EEF2FF", text:"#3730A3" },
+  { value:"done",       label:"Done",        bg:"#E1F5EE", text:"#0F6E56" },
+  { value:"blocked",    label:"Blocked",     bg:"#FEE2E2", text:"#991B1B" },
+];
+
+const PRIORITY_STYLES = {
+  urgent: { bg:"#FEE2E2", text:"#991B1B" },
+  high:   { bg:"#FEF3C7", text:"#92400E" },
+  medium: { bg:"#E0F2FE", text:"#0369A1" },
+  low:    { bg:"#F3F4F6", text:"#374151" },
+  ongoing:{ bg:"#F0FDF4", text:"#166534" },
+};
+
+const TABS = [
+  { id:"ecosystem", label:"Channel Ecosystem" },
+  { id:"pillars",   label:"Content Pillars" },
+  { id:"execution", label:"Execution & Growth" },
+  { id:"metrics",   label:"Metrics & KPIs" },
+  { id:"tactical",  label:"Tactical Plan" },
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────────
+
+let activeTab = "ecosystem";
+let tacticalView = "inProgress";
+let expanded = {};
+let statuses = {};
+let savingTimeout = null;
+const STORAGE_KEY = "rsc-strategy-statuses-v1";
+
+// ── STORAGE (localStorage) ────────────────────────────────────────────────────
+
+function loadStatuses() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      statuses = { ...DEFAULT_STATUSES, ...JSON.parse(saved) };
+    } else {
+      statuses = { ...DEFAULT_STATUSES };
+    }
+  } catch(e) {
+    statuses = { ...DEFAULT_STATUSES };
+  }
+}
+
+function saveStatuses() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(statuses));
+    showSaving();
+  } catch(e) {
+    console.error("Save failed:", e);
+  }
+}
+
+function showSaving() {
+  const el = document.getElementById("savingIndicator");
+  if (!el) return;
+  el.classList.add("show");
+  clearTimeout(savingTimeout);
+  savingTimeout = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+function resetStatuses() {
+  if (!confirm("Reset all statuses to their original values?")) return;
+  statuses = { ...DEFAULT_STATUSES };
+  saveStatuses();
+  renderAll();
+}
+
+// ── HELPERS ───────────────────────────────────────────────────────────────────
+
+function getStatusStyle(val) {
+  return STATUS_OPTIONS.find(s => s.value === val) || STATUS_OPTIONS[0];
+}
+
+function countDone(group) {
+  return tacticGroups[group].filter(t => (statuses[t.id] || "pending") === "done").length;
+}
+
+function cycleStatus(id) {
+  const order = ["pending","inprogress","ready","done","blocked"];
+  const current = statuses[id] || "pending";
+  const idx = order.indexOf(current);
+  statuses[id] = order[(idx + 1) % order.length];
+  saveStatuses();
+  renderContent();
+}
+
+// ── RENDER ────────────────────────────────────────────────────────────────────
+
+function renderTabs() {
+  document.getElementById("tabBar").innerHTML = TABS.map(t =>
+    `<button class="tab${activeTab===t.id?" active":""}" onclick="switchTab('${t.id}')">${t.label}</button>`
+  ).join("");
+}
+
+function switchTab(id) { activeTab = id; renderTabs(); renderContent(); }
+function switchTactical(v) { tacticalView = v; renderContent(); }
+function toggleExpanded(k) { expanded[k] = !expanded[k]; renderContent(); }
+
+function renderContent() {
+  const el = document.getElementById("mainContent");
+  if (activeTab==="ecosystem") el.innerHTML = renderEcosystem();
+  else if (activeTab==="pillars") el.innerHTML = renderPillars();
+  else if (activeTab==="execution") el.innerHTML = renderExecution();
+  else if (activeTab==="metrics") el.innerHTML = renderMetrics();
+  else if (activeTab==="tactical") el.innerHTML = renderTactical();
+}
+
+function renderAll() { renderTabs(); renderContent(); }
+
+// ECOSYSTEM
+function renderEcosystem() {
+  return `<div class="info-box">The principle: Each channel has a distinct job. They work together as an ecosystem, not in competition. Your personal brand builds credibility that makes RSC more trusted. RSC gives your personal brand evolution a reason and a destination.</div>
+  ${channels.map((ch,i) => `
+    <div class="card">
+      <button class="card-header" onclick="toggleExpanded('ch${i}')">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:${ch.color};flex-shrink:0;"></div>
+            <span class="card-title">${ch.name}</span>
+          </div>
+          <div class="card-sub">${ch.owner} · ${ch.cadence}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pill" style="background:#F5EDD8;color:#A32D2D;font-size:10px;">${ch.status}</span>
+          <span class="chevron${expanded['ch'+i]?' open':''}">▼</span>
+        </div>
+      </button>
+      ${expanded['ch'+i] ? `<div class="card-body">
+        <div class="two-col">
+          <div><div class="label">Audience</div><div class="value">${ch.audience}</div></div>
+          <div><div class="label">Formats</div><div class="value">${ch.formats}</div></div>
+          <div style="grid-column:1/-1"><div class="label">Purpose</div><div class="value">${ch.purpose}</div></div>
+          <div><div class="label">Content split</div><div class="value">${ch.split}</div></div>
+          <div><div class="label" style="color:#A32D2D;">Not this</div><div class="value" style="font-style:italic;">${ch.notThis}</div></div>
+        </div>
+      </div>` : ""}
+    </div>`).join("")}`;
+}
+
+// PILLARS
+function renderPillars() {
+  return `<div class="info-box">Three pillars govern all content across all channels. Every post you create should map to one of these three. This prevents content drift and ensures every piece of content is doing purposeful work.</div>
+  ${pillars.map((p,i) => `
+    <div class="card" style="border-left:4px solid ${p.color};">
+      <button class="card-header" onclick="toggleExpanded('p${i}')">
+        <div>
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:${p.color};margin-bottom:3px;">Pillar ${p.id}</div>
+          <div class="card-title">${p.name}</div>
+          <div class="card-sub">${p.pct}</div>
+        </div>
+        <span class="chevron${expanded['p'+i]?' open':''}">▼</span>
+      </button>
+      ${expanded['p'+i] ? `<div class="card-body">
+        <div class="value" style="margin-top:12px;">${p.what}</div>
+        <div class="label">Content examples</div>
+        <ul style="padding-left:18px;margin-top:4px;">${p.examples.map(e=>`<li style="font-size:13px;color:#4A4A4A;line-height:1.65;margin-bottom:4px;">${e}</li>`).join("")}</ul>
+        <div class="two-col" style="margin-top:12px;">
+          <div style="background:#F9F6F0;border-radius:6px;padding:10px 14px;">
+            <div class="label" style="margin-top:0;">Primary channels</div>
+            <div class="value">${p.channels}</div>
+          </div>
+          <div style="background:#F9F6F0;border-radius:6px;padding:10px 14px;">
+            <div class="label" style="margin-top:0;">LinkedIn equivalent</div>
+            <div class="value">${p.li}</div>
+          </div>
+        </div>
+      </div>` : ""}
+    </div>`).join("")}
+  <div class="card" style="padding:18px 20px;">
+    <div style="font-size:13px;font-weight:600;color:#000;margin-bottom:12px;">Content mix at a glance</div>
+    <div class="mix-grid">
+      ${[
+        {l:"RSC Instagram & Facebook",p1:"70%",p2:"—",p3:"30%",n:"Problem & Mission dominant"},
+        {l:"LinkedIn (Personal)",p1:"20%",p2:"50%",p3:"30%",n:"Founder Journey dominant"},
+        {l:"Facebook Group",p1:"40%",p2:"30%",p3:"30%",n:"Balanced — community-led"},
+      ].map(m=>`<div class="mix-card">
+        <div class="mix-title">${m.l}</div>
+        <div class="mix-row"><span style="color:#A32D2D;font-weight:500;">Pillar 1</span><span>${m.p1}</span></div>
+        <div class="mix-row"><span style="color:#C9A96E;font-weight:500;">Pillar 2</span><span>${m.p2}</span></div>
+        <div class="mix-row"><span style="color:#1D9E75;font-weight:500;">Pillar 3</span><span>${m.p3}</span></div>
+        <div style="font-size:11px;color:#6B6B6B;margin-top:8px;font-style:italic;">${m.n}</div>
+      </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+// EXECUTION
+function renderExecution() {
+  return `<div class="info-box"><strong style="color:#000;">The 6-hour week:</strong> Planning (1hr), Canva batch (1.5hr), Caption writing (1.5hr), Posting and engagement (2hr). Sustainable for someone building a movement alongside a full-time executive career.</div>
+  ${executionSections.map((s,i)=>`
+    <div class="card">
+      <button class="card-header" onclick="toggleExpanded('ex${i}')">
+        <span class="card-title">${s.cat}</span>
+        <span class="chevron${expanded['ex'+i]?' open':''}">▼</span>
+      </button>
+      ${expanded['ex'+i]?`<div class="card-body"><ul class="exec-list">${s.items.map(it=>`<li>${it}</li>`).join("")}</ul></div>`:""}
+    </div>`).join("")}`;
+}
+
+// METRICS
+function renderMetrics() {
+  return `<div class="info-box"><strong style="color:#000;">What matters in the first 6 months:</strong> Raw follower counts are vanity metrics. A comment from the executive director of a Canadian feminist organization is worth more than 500 likes from unknown accounts. Review monthly, adjust quarterly.</div>
+  ${kpis.map((k,i)=>`
+    <div class="card" style="border-left:4px solid ${k.color};">
+      <button class="card-header" onclick="toggleExpanded('kpi${i}')">
+        <span class="card-title">${k.channel}</span>
+        <span class="chevron${expanded['kpi'+i]?' open':''}">▼</span>
+      </button>
+      ${expanded['kpi'+i]?`<div class="card-body">
+        <div class="kpi-cols">
+          <div><div class="kpi-col-label">Phase 1 KPIs (months 1 to 3)</div><ul class="kpi-list">${k.p1.map(kp=>`<li>${kp}</li>`).join("")}</ul></div>
+          <div><div class="kpi-col-label">Phase 2 KPIs (months 4 to 6)</div><ul class="kpi-list">${k.p2.map(kp=>`<li>${kp}</li>`).join("")}</ul></div>
+        </div>
+        <div class="north-star"><div class="north-star-label">North star metric</div><div class="north-star-text">${k.ns}</div></div>
+      </div>`:""}`).join("")}`;
+}
+
+// TACTICAL
+function renderTactical() {
+  const all = [...tacticGroups.inProgress,...tacticGroups.next30,...tacticGroups.next90];
+  const totalDone = all.filter(t=>(statuses[t.id]||"pending")==="done").length;
+  const pct = Math.round((totalDone/all.length)*100);
+  const ipD = countDone("inProgress"), n30D = countDone("next30"), n90D = countDone("next90");
+
+  return `
+    <div class="top-bar">
+      <div class="tactical-views" style="margin-bottom:0;">
+        ${[{id:"inProgress",label:`In Progress / Done (${ipD}/${tacticGroups.inProgress.length})`},{id:"next30",label:`Next 30 Days (${n30D}/${tacticGroups.next30.length})`},{id:"next90",label:`Next 90 Days (${n90D}/${tacticGroups.next90.length})`}].map(v=>`
+          <button class="view-btn${tacticalView===v.id?" active":""}" onclick="switchTactical('${v.id}')">${v.label}</button>`).join("")}
+      </div>
+      <span id="savingIndicator" class="saving-indicator">Saved ✓</span>
+      <button class="reset-btn" onclick="resetStatuses()">Reset all</button>
+    </div>
+
+    <div class="card" style="padding:14px 18px;margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:600;color:#000;">Overall progress</span>
+        <span style="font-size:13px;font-weight:600;color:#1D9E75;">${totalDone} of ${all.length} complete</span>
+      </div>
+      <div class="progress-row">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${pct}%;"></div></div>
+        <span class="progress-label">${pct}%</span>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-bottom:14px;font-size:12px;">
+      Click any status badge to cycle: <strong style="color:#374151;">Pending</strong> → <strong style="color:#854D0E;">In progress</strong> → <strong style="color:#3730A3;">Ready</strong> → <strong style="color:#0F6E56;">Done</strong> → <strong style="color:#991B1B;">Blocked</strong>. Changes save automatically to this browser.
+    </div>
+
+    ${tacticGroups[tacticalView].map(item => {
+      const s = getStatusStyle(statuses[item.id]||"pending");
+      const isDone = (statuses[item.id]||"pending")==="done";
+      const pr = item.priority ? PRIORITY_STYLES[item.priority] : null;
+      return `<div class="tactical-item${isDone?" done-item":""}">
+        <div class="item-meta">
+          <button class="status-btn" onclick="cycleStatus('${item.id}')" style="background:${s.bg};color:${s.text};" title="Click to change status">${s.label}</button>
+          ${item.week ? `<span class="item-week">${item.week}</span>` : ""}
+          ${pr ? `<span class="pill" style="background:${pr.bg};color:${pr.text};font-size:10px;text-align:center;">${item.priority}</span>` : ""}
+        </div>
+        <div style="flex:1;">
+          <div class="item-title" style="${isDone?"text-decoration:line-through;color:#6B6B6B;":""}">${item.item}</div>
+          <div class="item-channel">${item.channel}</div>
+          <div class="item-notes">${item.notes}</div>
+        </div>
+      </div>`;
+    }).join("")}`;
+}
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+loadStatuses();
+renderAll();
+</script>
+</body>
+</html>
